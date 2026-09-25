@@ -1,0 +1,76 @@
+# V1.2-C/D - Practical Completion Contract Lock
+# Companion governance record for the V1.2-C final repository/evidence
+# validation and the V1.2-D practical completion lock (item 10 of the
+# Practical Completion Contract in docs/PhD_PRD.md).
+#
+# This stage is READ_ONLY with respect to the frozen research evidence, the
+# frozen DataCo scope, and the canonical config/seed constants. It performs no
+# experiment, no training, no inference, and no TEST access. The full
+# applicable test suite is the only external gate consumed here (recorded via
+# results/v12d/v12d_pytest_run.json), and its result is persisted only after a
+# green run.
+
+stage: V1.2-D
+artifact_kind: V12D_FINAL_COMPLETION_LOCK
+protocol_version: v1.2-d-practical-completion-lock-1
+protocol_classification: PRACTICAL_PHD_IMPLEMENTATION_COMPLETE_LOCK
+
+starting_checkpoint:
+  head: 5466d69b94ed0d9b185a5ec6255f8697a17fd0c4
+  head_origin_main: 5466d69b94ed0d9b185a5ec6255f8697a17fd0c4
+
+governed_document:
+  path: docs/PhD_PRD.md
+  prd_before_v12d_corrections_sha256: aba293d00af92e1ca8f9f90dbc427db7e74bd37445f348db05e4e54db9da589d
+  prd_final_sha256: 989bd468e2b30bf6f7eadca8be007c1c27b849c9fbb6db586493ae8dc21e5c5b
+
+stage_identity:
+  name: Practical Completion Validation and Lock
+  validation_stage: V1.2-C
+  completion_lock_stage: V1.2-D
+  implementation_excluded: true
+  execution_excluded: true
+  result_generation_excluded: true
+  new_experiment_required: false
+
+scope:
+  permitted: frozen repository/evidence validation only
+  new_security_experiment_allowed: false
+  new_blockchain_campaign_allowed: false
+  ai_training_stage: false
+  ai_inference_stage: false
+  test_evaluation_stage: false
+  optimizer_stage: false
+  ablation_stage: false
+  raw_dataco_reopen_allowed: false
+  direct_electrical_energy_experiment: false
+
+access_policy:
+  data_access: READ_ONLY_PERSISTED_ARTIFACTS_ONLY
+  test_access: FORBIDDEN
+  test_access_count_required: 0
+  upstream_mutation_allowed: false
+
+governance_boundaries:
+  energy_marker: DIRECT_ENERGY_UNAVAILABLE
+  forked_multi_objective_optimization_required: false
+  direct_energy_measurement_required: false
+  centralized_comparator_required: false
+  cross_dataset_generalization_required: false
+  million_scale_validation_required: false
+  grid_search_mandatory_baseline: false
+  hypothesis_superiority_claims_required: false
+
+completion_contract:
+  source_section: docs/PhD_PRD.md - Practical Completion Contract
+  items:
+    - "PRD aligned with the frozen implementation."
+    - "No mandatory claim depends on unimplemented multi-objective optimization."
+    - "No mandatory claim depends on direct-energy measurement."
+    - "DataCo explicitly defined as the governed empirical dataset."
+    - "Olist, multi-objective, direct-energy, and very-large-scale validation are Future Work."
+    - "Every retained hypothesis maps to frozen evidence."
+    - "Final evidence inventory passes."
+    - "Full applicable test suite passes."
+    - "V1.1-G remains the thesis evidence synthesis."
+    - "Final completion lock is generated after validation."

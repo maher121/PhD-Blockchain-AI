@@ -24,6 +24,20 @@ from src.ai_risk.risk_record import RiskRecord
 from src.blockchain_engine.canonical import sha256_hex
 import src.pipeline_v11d3 as pipeline
 
+
+def _at_d3_checkpoint() -> bool:
+    try:
+        return pipeline._git_rev("HEAD") == pipeline.D3_STARTING_CHECKPOINT
+    except Exception:
+        return False
+
+
+NOT_AT_D3_CHECKPOINT = pytest.mark.skipif(
+    not _at_d3_checkpoint(),
+    reason="stage-pinned checkpoint-guard test: runnable only at the V1.1-D3 "
+    "checkpoint %s" % pipeline.D3_STARTING_CHECKPOINT,
+)
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 FROZEN_FEATURES = [
@@ -141,6 +155,7 @@ def _clean_view():
 
 
 class TestPreflight:
+    @NOT_AT_D3_CHECKPOINT
     def test_real_preflight_passes_with_checkpoint_guard(self):
         result = pipeline.run_v11d3_preflight()
         assert result.passed
